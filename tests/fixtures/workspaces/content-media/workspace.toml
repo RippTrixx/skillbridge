@@ -1,0 +1,77 @@
+[workspace]
+name = "Content & Media"
+slug = "content-media"
+description = "Turn long-form video into Shorts, threads and carousels."
+icon = "film"
+boot_prompt = "Extract 3 Shorts from YouTube Video"
+
+[[helpers]]
+name = "Video Clipper"
+file = "video-clipper.toml"
+icon = "video"
+
+[[helpers]]
+name = "Social Publisher"
+file = "social-publisher.toml"
+icon = "share"
+
+[[helpers]]
+name = "Caption Formatter"
+file = "caption-formatter.toml"
+icon = "type"
+
+# MCP servers. "builtin" runs the bundled simulated server so this cartridge
+# works offline; point `command` at a real MCP server to go live, e.g.
+#   command = "npx"
+#   args = ["-y", "@your/ffmpeg-mcp"]
+[[apps]]
+name = "Video Engine"
+command = "builtin"
+args = ["video"]
+icon = "cog"
+ready_label = "Active"
+
+[[apps]]
+name = "Web Browser"
+command = "builtin"
+args = ["browser"]
+icon = "globe"
+ready_label = "Ready"
+
+[[apps]]
+name = "Social Accounts"
+command = "builtin"
+args = ["social"]
+icon = "users"
+ready_label = "Connected"
+
+[[memory]]
+name = "Project Library"
+path = "memory/project-library.md"
+icon = "folder"
+
+[[memory]]
+name = "Saved Progress"
+path = "checkpoints.json"
+icon = "history"
+
+[[memory]]
+name = "Brand Voice & Notes"
+path = "brand_voice.json"
+icon = "pen"
+
+[settings]
+default_model = "claude"
+token_limit = 200000
+pinned_playbooks = ["youtube-to-shorts", "x-thread-writer", "linkedin-carousel"]
+
+# Temporary sandbox sessions: INSERT & PLAY boots this program in a fresh box,
+# live in your browser. Eject keeps /out (the Shorts) and wipes the rest.
+[sandbox]
+image = "docker.io/library/python:3.12-slim"
+command = "python3 sandbox/app.py"
+app_port = 7860
+network = "open"
+cpus = 2.0
+memory_mb = 2048
+ttl_minutes = 30

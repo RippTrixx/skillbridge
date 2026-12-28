@@ -1,0 +1,28 @@
+SkillBridge
+Copyright 2026 Jeremiah Barmer and SkillBridge contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The license choice is the
+project's default and may be changed by the copyright holder before the first public release.
+
+Third-party software and content
+--------------------------------
+
+* Rust crates listed in Cargo.lock, each under its own license (MIT and/or Apache-2.0 for
+  the direct dependencies; SQLite is bundled by rusqlite and is in the public domain).
+
+PROVENANCE
+----------
+
+* Spend caps for the intent loop (src/sandbox/spendcap.rs). An earlier, private build of
+  this engine contained budget/ledger code ported from a third-party AGPL-3.0 project. For
+  this release that code was removed and reimplemented from a written behavioral
+  specification (run and per-intent ceilings on weighted tokens and turns, a percentage
+  hold-back with floors for the later stages, an expected-cost guess from finished intents)
+  without consulting the third-party source. The new module has its own types, structure and
+  tests; the numeric rules and constants are SkillBridge's own. A line-by-line comparison
+  against the earlier port and the third-party source found no remaining copied code.
+
+* The project was previously developed privately under the name "Domain OS". SKILL.md
+  metadata keys were renamed from `domain-os-*` to `skillbridge-*`; the old keys are still
+  read (src/sandbox/legacy.rs) and the proof hash folds both spellings together, so the
+  rename does not invalidate existing proofs.

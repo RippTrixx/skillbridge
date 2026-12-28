@@ -1,0 +1,9 @@
+name = "Video Clipper"
+description = "Finds high-retention moments and cuts them into vertical clips."
+app = "Video Engine"
+tool = "cut_clip"
+
+[params]
+max_clip_seconds = 60
+format = "9:16"
+crop_mode = "auto-center"

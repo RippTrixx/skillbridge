@@ -1,0 +1,4 @@
+name = "Test Runner"
+description = "Runs the project's test suite and summarizes failures."
+app = "Shell"
+tool = "run_tests"

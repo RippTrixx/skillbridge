@@ -1,0 +1,6 @@
+name = "Caption Formatter"
+description = "Burns word-level captions using the brand caption style."
+
+[params]
+max_words_per_line = 4
+position = "lower-third"

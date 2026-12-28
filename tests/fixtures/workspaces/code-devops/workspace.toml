@@ -1,0 +1,41 @@
+[workspace]
+name = "Code & DevOps"
+slug = "code-devops"
+description = "Repo helpers, test runs and release checklists."
+icon = "terminal"
+
+[[helpers]]
+name = "Test Runner"
+file = "test-runner.toml"
+icon = "check"
+
+[[apps]]
+name = "Git"
+command = "builtin"
+args = ["git"]
+icon = "branch"
+ready_label = "Ready"
+
+[[apps]]
+name = "Shell"
+command = "builtin"
+args = ["shell"]
+icon = "terminal"
+ready_label = "Active"
+
+[[memory]]
+name = "Release Notes"
+path = "memory/release-notes.md"
+icon = "file"
+
+[settings]
+default_model = "ollama"
+token_limit = 128000
+
+# Terminal-only sandbox: no app, no network. Try commands safely, then eject.
+[sandbox]
+image = "docker.io/library/alpine:3.20"
+network = "none"
+cpus = 1.0
+memory_mb = 512
+ttl_minutes = 20

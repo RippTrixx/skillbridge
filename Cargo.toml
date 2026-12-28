@@ -1,0 +1,49 @@
+[package]
+name = "skillbridge"
+version = "0.1.0"
+description = "Mine any program into proven, sandboxed agent skills, and serve them to your own Claude Code over MCP. Local, terminal-only."
+edition = "2021"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/RippTrixx/skillbridge"
+keywords = ["mcp", "agent-skills", "claude-code", "cli", "sandbox"]
+categories = ["command-line-utilities", "development-tools"]
+default-run = "skillbridge"
+
+[lib]
+name = "skillbridge"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "skillbridge"
+path = "src/main.rs"
+
+# Tiny stdio MCP server used by the tests and the built-in simulated apps.
+[[bin]]
+name = "mcp-dummy"
+path = "src/bin/mcp_dummy.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "io-util", "io-std", "fs", "signal", "net"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+sysinfo = { version = "0.33", default-features = false, features = ["system"] }
+async-trait = "0.1"
+base64 = "0.22"
+thiserror = "2"
+
+# Host-side pseudo-terminal for proof runs in a box without `script` (sandbox::pty).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

@@ -1,0 +1,8 @@
+name = "Social Publisher"
+description = "Queues finished clips as drafts on connected accounts. Never posts without review."
+app = "Social Accounts"
+tool = "schedule_post"
+
+[params]
+targets = ["YouTube Shorts", "TikTok"]
+mode = "draft"

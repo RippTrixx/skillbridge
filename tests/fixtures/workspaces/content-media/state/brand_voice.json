@@ -1,0 +1,7 @@
+{
+  "tone": "Direct, curious, practical",
+  "audience": "Builders learning to ship AI tools",
+  "do_list": ["Lead with the payoff", "Show real screens", "Short sentences"],
+  "dont_list": ["Clickbait", "Hype words", "Emoji walls"],
+  "caption_style": "White bold sans, 4 words per line, cyan highlight on the key word"
+}
